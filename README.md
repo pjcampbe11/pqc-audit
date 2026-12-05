@@ -56,7 +56,7 @@ questions for every system you run:
 git clone https://github.com/pjcampbe11/pqc-audit.git
 cd pqc-audit
 pip install -r requirements.txt        # just `cryptography`
-python3 pqc_audit.py --help
+python pqc_audit.py --help
 ```
 
 - Python 3.8 or newer. On 3.13+ the full certificate chain comes straight from
@@ -69,13 +69,13 @@ python3 pqc_audit.py --help
 
 ```bash
 # one endpoint
-python3 pqc_audit.py scan api.stripe.com
+python pqc_audit.py scan api.stripe.com
 
 # a list, with reports
-python3 pqc_audit.py scan -i examples/payment-processors.txt -o report.csv --json report.json
+python pqc_audit.py scan -i examples/payment-processors.txt -o report.csv --json report.json
 
 # certs, keys and configs on this machine
-python3 pqc_audit.py files /etc/ssl /etc/ssh ~/.ssh -o files.csv
+python pqc_audit.py files /etc/ssl /etc/ssh ~/.ssh -o files.csv
 ```
 
 ---
@@ -94,51 +94,51 @@ one just shows up as an `ERROR` row.
 
 ```bash
 # Processor APIs
-python3 pqc_audit.py scan api.stripe.com
-python3 pqc_audit.py scan api-m.paypal.com
-python3 pqc_audit.py scan connect.squareup.com
+python pqc_audit.py scan api.stripe.com
+python pqc_audit.py scan api-m.paypal.com
+python pqc_audit.py scan connect.squareup.com
 
 # Several at once (space-separated, scanned in parallel)
-python3 pqc_audit.py scan api.stripe.com api-m.paypal.com connect.squareup.com api.checkout.com
+python pqc_audit.py scan api.stripe.com api-m.paypal.com connect.squareup.com api.checkout.com
 
 # Show every row, including OK and INFO (accepted groups, server-preferred group, negotiated TLS version)
-python3 pqc_audit.py scan api.stripe.com -v
+python pqc_audit.py scan api.stripe.com -v
 
 # Gateways
-python3 pqc_audit.py scan api.braintreegateway.com api.authorize.net
+python pqc_audit.py scan api.braintreegateway.com api.authorize.net
 
 # Fiserv family: corporate, developer portal, Clover merchant API
-python3 pqc_audit.py scan www.fiserv.com developer.fiserv.com api.clover.com
+python pqc_audit.py scan www.fiserv.com developer.fiserv.com api.clover.com
 
 # Card networks
-python3 pqc_audit.py scan developer.visa.com developer.mastercard.com www.americanexpress.com www.discover.com
+python pqc_audit.py scan developer.visa.com developer.mastercard.com www.americanexpress.com www.discover.com
 
 # Open banking: Plaid production vs sandbox. Do both environments match?
-python3 pqc_audit.py scan production.plaid.com sandbox.plaid.com -v
+python pqc_audit.py scan production.plaid.com sandbox.plaid.com -v
 
 # Account-data aggregators
-python3 pqc_audit.py scan production.plaid.com api.finicity.com www.mx.com
+python pqc_audit.py scan production.plaid.com api.finicity.com www.mx.com
 
 # ACH / money movement / payouts
-python3 pqc_audit.py scan api.dwolla.com api.moov.io
+python pqc_audit.py scan api.dwolla.com api.moov.io
 
 # Buy-now-pay-later
-python3 pqc_audit.py scan api.affirm.com api-na.klarna.com
+python pqc_audit.py scan api.affirm.com api-na.klarna.com
 
 # P2P and fraud scoring
-python3 pqc_audit.py scan venmo.com www.zellepay.com api.sift.com
+python pqc_audit.py scan venmo.com www.zellepay.com api.sift.com
 
 # Full URLs are fine: scheme and path are stripped, the port comes from the scheme
-python3 pqc_audit.py scan https://connect.squareup.com/v2/locations https://api.stripe.com/v1/charges
+python pqc_audit.py scan https://connect.squareup.com/v2/locations https://api.stripe.com/v1/charges
 
 # Explicit port
-python3 pqc_audit.py scan api.authorize.net:443
+python pqc_audit.py scan api.authorize.net:443
 
 # Faster: probe 5 key groups instead of 12
-python3 pqc_audit.py scan api.stripe.com api-m.paypal.com --quick
+python pqc_audit.py scan api.stripe.com api-m.paypal.com --quick
 
 # Slow or far-away endpoint: longer timeout
-python3 pqc_audit.py scan checkout-test.adyen.com --timeout 15
+python pqc_audit.py scan checkout-test.adyen.com --timeout 15
 ```
 
 ### Many endpoints from a file or CSV
@@ -150,22 +150,22 @@ Two ready-made lists ship in `examples/`:
 
 ```bash
 # Text list
-python3 pqc_audit.py scan -i examples/payment-processors.txt
+python pqc_audit.py scan -i examples/payment-processors.txt
 
 # CSV: the host column is found by header name (fqdn here). company/category/notes are ignored
-python3 pqc_audit.py scan -i examples/payment-processors.csv -o payments.csv --json payments.json
+python pqc_audit.py scan -i examples/payment-processors.csv -o payments.csv --json payments.json
 
 # Bigger list: more workers, quick probe, shorter timeout
-python3 pqc_audit.py scan -i examples/payment-processors.csv --workers 32 --quick --timeout 4 -o payments.csv
+python pqc_audit.py scan -i examples/payment-processors.csv --workers 32 --quick --timeout 4 -o payments.csv
 
 # Combine sources: CSV + text file + extra hosts on the command line (duplicates removed)
-python3 pqc_audit.py scan -i examples/payment-processors.csv -i my-vendors.txt api.stripe.com production.plaid.com
+python pqc_audit.py scan -i examples/payment-processors.csv -i my-vendors.txt api.stripe.com production.plaid.com
 
 # Read targets from stdin
-echo "api.stripe.com api-m.paypal.com" | python3 pqc_audit.py scan -i -
+echo "api.stripe.com api-m.paypal.com" | python pqc_audit.py scan -i -
 
 # Date-stamped reports for tracking change over time
-python3 pqc_audit.py scan -i examples/payment-processors.csv -o "payments-$(date +%F).csv" --json "payments-$(date +%F).json"
+python pqc_audit.py scan -i examples/payment-processors.csv -o "payments-$(date +%F).csv" --json "payments-$(date +%F).json"
 ```
 
 ### Slicing the payments ecosystem by category
@@ -175,20 +175,20 @@ The CSV's 5th column is the category: `processor`, `gateway`, `network`,
 
 ```bash
 # Only open-banking / account-data providers
-awk -F, '$5=="open-banking"{print $2}' examples/payment-processors.csv | python3 pqc_audit.py scan -i -
+awk -F, '$5=="open-banking"{print $2}' examples/payment-processors.csv | python pqc_audit.py scan -i -
 
 # Only card networks
-awk -F, '$5=="network"{print $2}' examples/payment-processors.csv | python3 pqc_audit.py scan -i - -v
+awk -F, '$5=="network"{print $2}' examples/payment-processors.csv | python pqc_audit.py scan -i - -v
 
 # Processors and gateways together
-awk -F, '$5=="processor"||$5=="gateway"{print $2}' examples/payment-processors.csv | python3 pqc_audit.py scan -i - -o acquiring.csv
+awk -F, '$5=="processor"||$5=="gateway"{print $2}' examples/payment-processors.csv | python pqc_audit.py scan -i - -o acquiring.csv
 
 # Everything for one company
-grep -i '^Fiserv\|^Clover' examples/payment-processors.csv | cut -d, -f2 | python3 pqc_audit.py scan -i -
-grep -i '^Plaid' examples/payment-processors.csv | cut -d, -f2 | python3 pqc_audit.py scan -i - -v
+grep -i '^Fiserv\|^Clover' examples/payment-processors.csv | cut -d, -f2 | python pqc_audit.py scan -i -
+grep -i '^Plaid' examples/payment-processors.csv | cut -d, -f2 | python pqc_audit.py scan -i - -v
 
 # Only API hosts (not marketing sites)
-grep -i 'API' examples/payment-processors.csv | cut -d, -f2 | python3 pqc_audit.py scan -i - -o apis.csv
+grep -i 'API' examples/payment-processors.csv | cut -d, -f2 | python pqc_audit.py scan -i - -o apis.csv
 ```
 
 A practical use: list every third-party payment and data endpoint **your**
@@ -199,54 +199,54 @@ crypto dependency inventory.
 ```bash
 # Example: build a target list from egress proxy logs (adjust the field to your log format)
 awk '{print $7}' /var/log/squid/access.log | sed -E 's#https?://##; s#/.*##' | sort -u > egress-hosts.txt
-python3 pqc_audit.py scan -i egress-hosts.txt --quick -o egress-crypto.csv
+python pqc_audit.py scan -i egress-hosts.txt --quick -o egress-crypto.csv
 ```
 
 ### Your own estate: subnets, internal CAs, SSH
 
 ```bash
 # Internal hosts on several TLS ports
-python3 pqc_audit.py scan pay-gw01.internal.example pay-gw02.internal.example --ports 443,8443,9443
+python pqc_audit.py scan pay-gw01.internal.example pay-gw02.internal.example --ports 443,8443,9443
 
 # A subnet (CIDR expands to host IPs; capped at 1024 by default)
-python3 pqc_audit.py scan 192.0.2.0/28 --ports 443,8443
+python pqc_audit.py scan 192.0.2.0/28 --ports 443,8443
 
 # Same subnet, plus SSH on 22 for every host
-python3 pqc_audit.py scan 192.0.2.0/28 --ports 443 --ssh
+python pqc_audit.py scan 192.0.2.0/28 --ports 443 --ssh
 
 # Non-standard SSH port
-python3 pqc_audit.py scan ssh://bastion.internal.example:2222
-python3 pqc_audit.py scan 198.51.100.0/29 --ssh --ssh-ports 22,2222
+python pqc_audit.py scan ssh://bastion.internal.example:2222
+python pqc_audit.py scan 198.51.100.0/29 --ssh --ssh-ports 22,2222
 
 # Public SSH example: what KEX and host keys does GitHub's git SSH endpoint offer?
-python3 pqc_audit.py scan ssh://github.com
+python pqc_audit.py scan ssh://github.com
 
 # Larger range: raise the cap deliberately
-python3 pqc_audit.py scan 10.20.0.0/22 --max-cidr-hosts 1024 --quick --workers 64 -o dc1.csv
+python pqc_audit.py scan 10.20.0.0/22 --max-cidr-hosts 1024 --quick --workers 64 -o dc1.csv
 
 # Private PKI: give it your internal root(s) so the trust anchor gets classified too
-python3 pqc_audit.py scan -i internal-services.csv --ca-bundle /etc/pki/internal-root-ca.pem
+python pqc_audit.py scan -i internal-services.csv --ca-bundle /etc/pki/internal-root-ca.pem
 
 # Other TLS services: LDAPS, IMAPS, SMTPS, databases with TLS
-python3 pqc_audit.py scan ldap.internal.example:636 mail.internal.example:993 smtp.internal.example:465
-python3 pqc_audit.py scan ldaps://dc01.internal.example imaps://mail.internal.example
+python pqc_audit.py scan ldap.internal.example:636 mail.internal.example:993 smtp.internal.example:465
+python pqc_audit.py scan ldaps://dc01.internal.example imaps://mail.internal.example
 ```
 
 ### Files, keys and configs on disk
 
 ```bash
 # Typical Linux server
-sudo python3 pqc_audit.py files /etc/ssl /etc/pki /etc/nginx /etc/httpd /etc/haproxy /etc/ssh -o server-files.csv
+sudo python pqc_audit.py files /etc/ssl /etc/pki /etc/nginx /etc/httpd /etc/haproxy /etc/ssh -o server-files.csv
 
 # User SSH material: keys, authorized_keys, known_hosts
-python3 pqc_audit.py files ~/.ssh
+python pqc_audit.py files ~/.ssh
 
 # An app's cert/key directory or a repo checkout
-python3 pqc_audit.py files /opt/payments-api/certs
-python3 pqc_audit.py files ./ -o repo-crypto.csv
+python pqc_audit.py files /opt/payments-api/certs
+python pqc_audit.py files ./ -o repo-crypto.csv
 
 # Fail a build if anything MEDIUM or worse is committed (e.g. a P-256 key in the repo)
-python3 pqc_audit.py files ./config ./deploy --fail-on MEDIUM
+python pqc_audit.py files ./config ./deploy --fail-on MEDIUM
 ```
 
 It finds:
@@ -308,7 +308,7 @@ jq -r '.[] | [.target,.kind,.item,.algorithm,.severity] | @tsv' payments-2026-12
 diff old.tsv new.tsv
 
 # No jq? Plain Python
-python3 -c "import csv; [print(r['target'], r['item'], r['algorithm']) for r in csv.DictReader(open('payments.csv')) if r['severity']=='HIGH']"
+python -c "import csv; [print(r['target'], r['item'], r['algorithm']) for r in csv.DictReader(open('payments.csv')) if r['severity']=='HIGH']"
 ```
 
 ### Scheduling and CI
@@ -318,7 +318,7 @@ level. Use it in cron, monitoring or a pipeline.
 
 ```bash
 # cron: weekly Monday 06:15 scan, alert on HIGH
-15 6 * * 1  cd /opt/pqc-audit && python3 pqc_audit.py scan -i vendors.csv --quick -o /var/reports/pqc-$(date +\%F).csv --fail-on HIGH || mail -s "pqc-audit: HIGH findings" secops@example.com < /dev/null
+15 6 * * 1  cd /opt/pqc-audit && python pqc_audit.py scan -i vendors.csv --quick -o /var/reports/pqc-$(date +\%F).csv --fail-on HIGH || mail -s "pqc-audit: HIGH findings" secops@example.com < /dev/null
 ```
 
 GitHub Actions (`.github/workflows/pqc-audit.yml`):
@@ -336,7 +336,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
       - run: pip install -r requirements.txt
-      - run: python3 pqc_audit.py scan -i targets.csv --quick -o report.csv --json report.json --fail-on HIGH
+      - run: python pqc_audit.py scan -i targets.csv --quick -o report.csv --json report.json --fail-on HIGH
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: pqc-report, path: "report.*" }
