@@ -1,0 +1,31 @@
+# Public HTTPS front doors across the US payments ecosystem.
+# Used as examples in the README. Scanning these is an ordinary TLS handshake,
+# the same thing a browser does. Hostnames can change; dead ones show as ERROR.
+
+# --- processors / acquirers
+stripe.com api.stripe.com
+www.paypal.com api-m.paypal.com
+squareup.com connect.squareup.com
+www.adyen.com checkout-test.adyen.com
+api.checkout.com
+www.fiserv.com developer.fiserv.com www.clover.com api.clover.com
+www.globalpayments.com www.worldpay.com
+
+# --- gateways
+api.braintreegateway.com api.authorize.net
+
+# --- card networks
+developer.visa.com developer.mastercard.com www.americanexpress.com www.discover.com
+
+# --- open banking / account data
+plaid.com production.plaid.com sandbox.plaid.com
+api.finicity.com www.mx.com
+
+# --- ACH, payouts, issuing
+api.dwolla.com api.moov.io www.marqeta.com
+
+# --- BNPL, P2P, fraud, Fed rails
+api.affirm.com api-na.klarna.com
+venmo.com www.zellepay.com
+api.sift.com
+www.frbservices.org

@@ -1,0 +1,36 @@
+company,fqdn,port,protocol,category,notes
+Stripe,stripe.com,443,,processor,marketing site
+Stripe,api.stripe.com,443,,processor,REST API
+PayPal,www.paypal.com,443,,processor,consumer site
+PayPal,api-m.paypal.com,443,,processor,REST API
+Square,squareup.com,443,,processor,marketing site
+Square,connect.squareup.com,443,,processor,REST API
+Adyen,www.adyen.com,443,,processor,marketing site
+Adyen,checkout-test.adyen.com,443,,processor,Checkout API test environment
+Checkout.com,api.checkout.com,443,,processor,REST API
+Fiserv,www.fiserv.com,443,,processor,corporate site
+Fiserv,developer.fiserv.com,443,,processor,developer portal
+Clover (Fiserv),www.clover.com,443,,processor,marketing site
+Clover (Fiserv),api.clover.com,443,,processor,REST API
+Global Payments,www.globalpayments.com,443,,processor,corporate site
+Worldpay,www.worldpay.com,443,,processor,corporate site
+Braintree,api.braintreegateway.com,443,,gateway,gateway API
+Authorize.net,api.authorize.net,443,,gateway,gateway API
+Visa,developer.visa.com,443,,network,developer portal
+Mastercard,developer.mastercard.com,443,,network,developer portal
+American Express,www.americanexpress.com,443,,network,consumer site
+Discover,www.discover.com,443,,network,consumer site
+Plaid,plaid.com,443,,open-banking,marketing site
+Plaid,production.plaid.com,443,,open-banking,production API
+Plaid,sandbox.plaid.com,443,,open-banking,sandbox API
+Finicity (Mastercard),api.finicity.com,443,,open-banking,aggregation API
+MX,www.mx.com,443,,open-banking,corporate site
+Dwolla,api.dwolla.com,443,,ach-payouts,ACH API
+Moov,api.moov.io,443,,ach-payouts,money movement API
+Marqeta,www.marqeta.com,443,,card-issuing,corporate site
+Affirm,api.affirm.com,443,,bnpl,REST API
+Klarna,api-na.klarna.com,443,,bnpl,North America API
+Venmo,venmo.com,443,,p2p,consumer site
+Zelle,www.zellepay.com,443,,p2p,consumer site
+Sift,api.sift.com,443,,fraud,fraud scoring API
+Federal Reserve Financial Services,www.frbservices.org,443,,fed-rails,FedNow / Fedwire info

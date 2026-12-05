@@ -1,0 +1,10 @@
+{
+  "_comment": "Single source of truth for algorithms. Change values here (or via env / config mgmt), never in code. Bump 'version' on every change so logs show which policy produced a key.",
+  "version": "2026-12-04",
+  "signing_key": { "type": "ec", "curve": "secp384r1" },
+  "signing_key_fallback": { "type": "rsa", "bits": 3072 },
+  "tls_groups": ["X25519MLKEM768", "X25519", "secp384r1"],
+  "tls_groups_cnsa": ["SecP384r1MLKEM1024", "secp384r1"],
+  "ssh_kex": ["mlkem768x25519-sha256", "sntrup761x25519-sha512@openssh.com", "curve25519-sha256"],
+  "forbidden": ["rsa<3072", "ec:secp256r1", "ed25519", "dsa"]
+}

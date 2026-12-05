@@ -1,0 +1,5 @@
+fqdn,port,protocol,owner,notes
+www.example.com,443,,web-team,public site
+api.example.com,8443,,platform,
+bastion.example.com,22,ssh,infra,jump host
+10.20.0.0/29,,,netops,small subnet - expands to 6 hosts on --ports

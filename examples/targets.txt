@@ -1,0 +1,7 @@
+# One or more targets per line. Comments and blank lines are ignored.
+example.com
+mail.example.com:993   ldap.example.com:636
+https://portal.example.com/login
+ssh://git.example.com:2222
+192.0.2.10
+[2001:db8::10]:443

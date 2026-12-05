@@ -1,0 +1,42 @@
+# =============================================================================
+# STEPS 3/4 - OpenSSH server: hybrid PQ key exchange + non-256-bit host keys
+# =============================================================================
+# READ BEFORE EDITING - a typo here can lock you out:
+#   1. Keep an existing root SSH session open the whole time.
+#   2. Only use algorithm names your build knows. List them with:
+#          ssh -Q kex        ssh -Q key        sshd -V   (or: ssh -V)
+#      mlkem768x25519-sha256  -> OpenSSH 9.9+  (default KEX from 10.0)
+#      sntrup761x25519-sha512@openssh.com -> OpenSSH 8.5+ (default from 9.0)
+#   3. Validate before restart:   sshd -t   (prints nothing when OK)
+#   4. Then: systemctl reload ssh  (or sshd), and open a NEW session to test
+#      before you close the old one.
+#   5. Confirm from outside:  python3 pqc_audit.py scan ssh://HOST -v
+# =============================================================================
+
+# --- Key exchange: hybrid PQ first, classical fallbacks after -------------------
+# Drop the mlkem name if `ssh -Q kex` doesn't list it (pre-9.9).
+KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512@openssh.com,curve25519-sha256,ecdh-sha2-nistp384
+
+# --- Host keys: add a P-384 key (no PQ host-key signatures in OpenSSH yet) ------
+# Generate it once:
+#     ssh-keygen -t ecdsa -b 384 -N '' -f /etc/ssh/ssh_host_ecdsa384_key
+# Optional RSA-3072+ host key for old clients:
+#     ssh-keygen -t rsa -b 3072 -N '' -f /etc/ssh/ssh_host_rsa_key   (if yours is smaller)
+HostKey /etc/ssh/ssh_host_ecdsa384_key
+HostKey /etc/ssh/ssh_host_rsa_key
+# Leave the Ed25519 HostKey line in place during the transition so existing
+# clients don't get a scary "host key changed" warning. Clients that already
+# trust the Ed25519 key keep using it; new clients prefer the order below.
+HostKey /etc/ssh/ssh_host_ed25519_key
+
+HostKeyAlgorithms ecdsa-sha2-nistp384,rsa-sha2-512,rsa-sha2-256,ssh-ed25519
+
+# --- Client side (~/.ssh/config or /etc/ssh/ssh_config) ------------------------
+# Lets clients learn the new host key automatically and prefer hybrid KEX:
+#   Host *
+#       UpdateHostKeys yes
+#       KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512@openssh.com,curve25519-sha256
+#
+# User keys (authorized_keys): new keys should be ecdsa P-384 or RSA-3072+:
+#   ssh-keygen -t ecdsa -b 384      or      ssh-keygen -t rsa -b 3072
+# Then remove the old ed25519/nistp256 lines once users have rotated.
